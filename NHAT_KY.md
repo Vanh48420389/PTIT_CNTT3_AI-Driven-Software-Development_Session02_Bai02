@@ -16,7 +16,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
 | 0 | Thêm được việc có tên chỉ gồm khoảng trắng (`"   "`) thay vì từ chối | `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 7`, `# fail 1` (`not ok 7 - 0.7`: `node todo.js add "   "` mã thoát 0, in `Đã thêm #2:`) | Sửa: thêm kiểm tra `!title.trim()` trong lệnh `add`; chạy lại `node ../starter/kiem_thu/chay.js 0` đạt `# pass 8`, `# fail 0` |
-| 1 | ... | ... | ... |
+| 1 | Lệnh `rename` chấp nhận tên mới chỉ gồm khoảng trắng (`"   "`) làm đổi dữ liệu thay vì từ chối | `node ../starter/kiem_thu/chay.js 1`: `# tests 12`, `# pass 11`, `# fail 1` (`not ok 11 - 1.3`: `node todo.js rename 2 "   "` mã thoát 0, in `Đã đổi tên #2:`) | Sửa: thêm kiểm tra `!newTitle.trim()` cho lệnh `rename`; chạy lại `node ../starter/kiem_thu/chay.js 1` đạt `# pass 12`, `# fail 0` |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
 
@@ -27,6 +27,6 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
 | 0 | 1 tệp (`todo.js`) | 7 / 8 | 8 / 8 | 2 | 0 |
-| 1 | ... | ... | ... | ... | ... |
+| 1 | 1 tệp (`todo.js`) | 11 / 12 | 12 / 12 | 2 | 0 |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |
