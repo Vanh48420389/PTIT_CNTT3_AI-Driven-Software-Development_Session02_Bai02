@@ -33,12 +33,38 @@ function validateTitle(raw) {
   return raw;
 }
 
+function parseDueDate(raw) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw || '');
+  if (!m) fail('Hạn không hợp lệ. Dùng định dạng YYYY-MM-DD.');
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (
+    d.getUTCFullYear() !== year ||
+    d.getUTCMonth() + 1 !== month ||
+    d.getUTCDate() !== day
+  ) {
+    fail(`Ngày hạn không có thật: "${raw}".`);
+  }
+  return raw;
+}
+
 const [, , cmd, ...args] = process.argv;
 
 if (cmd === 'add') {
   const title = validateTitle(args[0]);
+  let due = null;
+  const dueIdx = args.indexOf('--due');
+  if (dueIdx !== -1) {
+    if (args[dueIdx + 1] === undefined) {
+      fail('Thiếu ngày sau --due (dạng YYYY-MM-DD).');
+    }
+    due = parseDueDate(args[dueIdx + 1]);
+  }
   const data = loadData();
   const item = { id: data.nextId, title, done: false };
+  if (due) item.due = due;
   data.nextId += 1;
   data.items.push(item);
   saveData(data);
@@ -51,7 +77,8 @@ if (cmd === 'add') {
     const sorted = [...data.items].sort((a, b) => a.id - b.id);
     for (const item of sorted) {
       const mark = item.done ? 'x' : ' ';
-      console.log(`#${item.id} [${mark}] ${item.title}`);
+      const duePart = item.due ? ` (hạn ${item.due})` : '';
+      console.log(`#${item.id} [${mark}] ${item.title}${duePart}`);
     }
   }
 } else if (cmd === 'done') {
