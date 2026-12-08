@@ -2,11 +2,11 @@
 
 Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
 
-- Họ tên: ...
-- Lớp: ...
-- Bản Claude Code (`claude --version`): ...
-- Chế độ đã dùng: ...
-- Ngày làm: ...
+- Họ tên: (điền họ tên)
+- Lớp: (điền lớp)
+- Bản Claude Code (`claude --version`): (điền phiên bản claude --version)
+- Chế độ đã dùng: Hỏi trước (Manual)
+- Ngày làm: 08/12/2026
 
 ## 1. Nhật ký
 
@@ -15,7 +15,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
-| 0 | ... | ... | ... |
+| 0 | Thêm được việc có tên chỉ gồm khoảng trắng (`"   "`) thay vì từ chối | `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 7`, `# fail 1` (`not ok 7 - 0.7`: `node todo.js add "   "` mã thoát 0, in `Đã thêm #2:`) | Sửa: thêm kiểm tra `!title.trim()` trong lệnh `add`; chạy lại `node ../starter/kiem_thu/chay.js 0` đạt `# pass 8`, `# fail 0` |
 | 1 | ... | ... | ... |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
@@ -26,7 +26,7 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
-| 0 | ... | ... | ... | ... | ... |
+| 0 | 1 tệp (`todo.js`) | 7 / 8 | 8 / 8 | 2 | 0 |
 | 1 | ... | ... | ... | ... | ... |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |
