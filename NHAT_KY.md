@@ -16,7 +16,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
 | 0 | Không thấy chỗ hỏng. Kế hoạch đã bắt trước khi sửa mã: từ chối tên chỉ có khoảng trắng (`.trim()`), lưu `todos.json` theo `path.join(__dirname, 'todos.json')`, dùng `nextId` tăng dần và kiểm số nguyên dương nghiêm ngặt | `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 8`, `# fail 0` | Giữ: qua hết 8/8 test ngay lần đầu |
-| 1 | ... | ... | ... |
+| 1 | Không thấy chỗ hỏng. Kế hoạch đã bắt trước khi sửa mã: dùng lại `parseId` và `validateTitle` để từ chối số không hợp lệ, tên rỗng hoặc chỉ có khoảng trắng, và giữ nguyên trạng thái `done` | `node ../starter/kiem_thu/chay.js 1`: `# tests 12`, `# pass 12`, `# fail 0` | Giữ: qua hết 12/12 test ngay lần đầu |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
 
@@ -27,6 +27,6 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
 | 0 | 1 tệp (`todo.js`) | 8 / 8 | 8 / 8 | 1 | 0 |
-| 1 | ... | ... | ... | ... | ... |
+| 1 | 1 tệp (`todo.js`) | 12 / 12 | 12 / 12 | 1 | 0 |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |

@@ -64,6 +64,17 @@ if (cmd === 'add') {
   item.done = true;
   saveData(data);
   console.log(`Đã xong #${item.id}: ${item.title}`);
+} else if (cmd === 'rename') {
+  const id = parseId(args[0]);
+  const newTitle = validateTitle(args[1]);
+  const data = loadData();
+  const item = data.items.find((t) => t.id === id);
+  if (!item) {
+    fail(`Không tìm thấy việc #${id}.`);
+  }
+  item.title = newTitle;
+  saveData(data);
+  console.log(`Đã đổi tên #${item.id}: ${item.title}`);
 } else {
-  fail('Cách dùng: node todo.js <add|list|done> [tham số]');
+  fail('Cách dùng: node todo.js <add|list|done|rename> [tham số]');
 }
