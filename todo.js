@@ -22,13 +22,41 @@ function fail(msg) {
 
 const [, , cmd, ...args] = process.argv;
 
+function parseDueDate(dueStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dueStr || '');
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (
+    d.getUTCFullYear() !== year ||
+    d.getUTCMonth() + 1 !== month ||
+    d.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return dueStr;
+}
+
 if (cmd === 'add') {
   const title = args[0];
   if (!title || !title.trim()) {
     fail('Tên việc không được rỗng.');
   }
+  let due = null;
+  if (args.includes('--due')) {
+    const idx = args.indexOf('--due');
+    const dueStr = args[idx + 1];
+    due = parseDueDate(dueStr);
+    if (!due) {
+      fail('Hạn không hợp lệ. Dùng định dạng YYYY-MM-DD có thật.');
+    }
+  }
   const data = loadData();
   const item = { id: data.nextId, title, done: false };
+  if (due) item.due = due;
   data.nextId += 1;
   data.items.push(item);
   saveData(data);
@@ -41,7 +69,8 @@ if (cmd === 'add') {
     const sorted = [...data.items].sort((a, b) => a.id - b.id);
     for (const item of sorted) {
       const mark = item.done ? 'x' : ' ';
-      console.log(`#${item.id} [${mark}] ${item.title}`);
+      const duePart = item.due ? ` (hạn ${item.due})` : '';
+      console.log(`#${item.id} [${mark}] ${item.title}${duePart}`);
     }
   }
 } else if (cmd === 'done') {
