@@ -20,6 +20,11 @@ function fail(msg) {
   process.exit(1);
 }
 
+function parseId(raw) {
+  if (!raw || !/^[1-9]\d*$/.test(raw)) return null;
+  return Number(raw);
+}
+
 const [, , cmd, ...args] = process.argv;
 
 function parseDueDate(dueStr) {
@@ -74,8 +79,8 @@ if (cmd === 'add') {
     }
   }
 } else if (cmd === 'done') {
-  const id = Number(args[0]);
-  if (!Number.isInteger(id) || id <= 0) {
+  const id = parseId(args[0]);
+  if (id === null) {
     fail('Số việc không hợp lệ.');
   }
   const data = loadData();
@@ -87,9 +92,9 @@ if (cmd === 'add') {
   saveData(data);
   console.log(`Đã xong #${item.id}: ${item.title}`);
 } else if (cmd === 'rename') {
-  const id = Number(args[0]);
+  const id = parseId(args[0]);
   const newTitle = args[1];
-  if (!Number.isInteger(id) || id <= 0) {
+  if (id === null) {
     fail('Số việc không hợp lệ.');
   }
   if (!newTitle || !newTitle.trim()) {
@@ -103,6 +108,19 @@ if (cmd === 'add') {
   item.title = newTitle;
   saveData(data);
   console.log(`Đã đổi tên #${item.id}: ${item.title}`);
+} else if (cmd === 'delete') {
+  const id = parseId(args[0]);
+  if (id === null) {
+    fail('Số việc không hợp lệ.');
+  }
+  const data = loadData();
+  const idx = data.items.findIndex((x) => x.id === id);
+  if (idx === -1) {
+    fail(`Không tìm thấy việc #${id}.`);
+  }
+  const [removed] = data.items.splice(idx, 1);
+  saveData(data);
+  console.log(`Đã xóa #${removed.id}: ${removed.title}`);
 } else {
-  fail('Cách dùng: node todo.js <add|list|done|rename> [tham số]');
+  fail('Cách dùng: node todo.js <add|list|done|rename|delete> [tham số]');
 }
